@@ -4,6 +4,7 @@ import Footer from "../../Footer/app";
 import BotaoDeTrocaDePaginas from "../../../BotaoParaPaginaDeAdms/app";
 import SeccaoCarrossel from "../SeccaoCarrossel/ComponentePrincipal/app";
 import QuadroDeAvisos from "../../QuadroDeAvisos/app";
+import CarrosselDestaque from "../../CarrosselDestaque/app";
 
 import { Link } from "react-router-dom";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
@@ -47,6 +48,8 @@ export default function PaginaInicialVisitantes() {
           </div>
         </div>
       </div>
+
+      <CarrosselDestaque />
 
       <div className={styles.alinharCards}>
         <div className={`${styles.card} ${styles.card1}`}>

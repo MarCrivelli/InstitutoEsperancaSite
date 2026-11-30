@@ -67,7 +67,7 @@ export default function Footer() {
           <Tab
             eventKey="segundoTopico"
             title="Diretoria"
-            tabClassName={`${abaAtiva === "primeiroTopico" ? styles.tabAtivo : styles.tabPadrao}`}
+            tabClassName={`${abaAtiva === "segundoTopico" ? styles.tabAtivo : styles.tabPadrao}`}
             className={styles.Tab}
           >
             {diretoria.map((diretoria, index) => (
@@ -79,7 +79,7 @@ export default function Footer() {
           </Tab>
         </Tabs>
 
-        <div>
+        <div className={styles.sobreNos}>
           <h1>Sobre nós</h1>
 
           <p>

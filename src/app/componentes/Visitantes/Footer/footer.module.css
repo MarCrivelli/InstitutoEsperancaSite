@@ -4,7 +4,7 @@ footer {
   row-gap: 100px;
   flex-wrap: wrap;
   background-color: white;
-  z-index: 1000000;
+  z-index: 100;
   position: relative;
 }
 
@@ -12,49 +12,6 @@ footer {
   display: flex;
   flex-direction: column;
   width: 100%;
-}
-
-.secaoFooter:first-child{
-  border-radius: 10px;
-}
-
-.secaoFooter:first-child .Tabs{
-  padding: 20px;
-  border-radius: 10px;
-  background-color: rgb(0, 60, 255);
-}
-
-.secaoFooter:first-child .Tab{
-  display: flex;
-  flex-wrap: wrap;
-  padding: 20px 0;
-  gap: 40px;
-  row-gap: 20px;
-  justify-content: space-between;
-}
-
-.tabInativo{
-  display: none !important;
-}
-
-.secaoFooter:first-child .Tab .cardVoluntarios, .cardDiretoria{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: white;
-  flex: 1 300px;
-}
-
-.secaoFooter:first-child .Tab .cardVoluntarios img, .cardDiretoria img{
-  width: 100%;
-  max-height: 300px;
-  object-fit: cover;
-  border-radius: 10px;
-}
-
-.secaoFooter:first-child .Tab .cardVoluntarios h2, .cardDiretoria h2{
-  width: 100%;
-  font-size: 1.2rem;
 }
 
 .secaoFooter h1 {
@@ -67,6 +24,96 @@ footer {
 
 .secaoFooter strong {
   font-weight: 500;
+}
+
+.secaoFooter:first-child .Tabs {
+  gap: 10px;
+  border-bottom: none;
+}
+
+.tabPadrao,
+.tabAtivo {
+  color: white !important;
+  padding: 10px 30px !important;
+  font-weight: 500 !important;
+  font-size: 1.03rem !important;
+  border-radius: 10px !important;
+  width: 200px;
+}
+
+.tabPadrao:hover {
+  transform: scale(0.95);
+  animation: efeitoBotao 0.25s ease-in-out;
+}
+
+@keyframes efeitoBotao {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0.95);
+    animation-delay: 1s;
+  }
+}
+
+.tabPadrao {
+  background-color: rgb(102, 102, 102) !important;
+}
+
+.tabAtivo {
+  background-color: rgb(0, 81, 255) !important;
+  color: white !important;
+  padding: 10px 30px !important;
+  font-weight: 500 !important;
+  font-size: 1.03rem !important;
+  border-radius: 10px !important;
+}
+
+.secaoFooter:first-child .Tab {
+  flex-wrap: wrap;
+  padding: 20px 0;
+  gap: 40px;
+  row-gap: 30px;
+  justify-content: space-between;
+}
+
+.secaoFooter:first-child .Tab:global(.active) {
+  display: flex;
+}
+
+.tabInativo {
+  display: none !important;
+}
+
+.secaoFooter:first-child .Tab .cardVoluntarios,
+.cardDiretoria {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: white;
+  flex: 1 300px;
+}
+
+.secaoFooter:first-child .Tab .cardVoluntarios img,
+.cardDiretoria img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 5px solid black;
+}
+
+.secaoFooter:first-child .Tab .cardVoluntarios h2,
+.cardDiretoria h2 {
+  width: 100%;
+  font-size: 1.2rem;
+  margin-left: 5px;
+}
+
+.sobreNos {
+  display: flex;
+  flex-direction: column;
+  margin-top: 40px;
 }
 
 .secaoFooter .sobreNos p {
@@ -114,7 +161,7 @@ footer {
 
 .secaoFooter .listaAtribuicoes a,
 .secaoFooter:nth-child(5) strong,
-.alinharMencao .alinharMencaoContato strong{
+.alinharMencao .alinharMencaoContato strong {
   color: rgb(0, 60, 255);
 }
 
@@ -128,23 +175,44 @@ footer {
   text-decoration: underline;
 }
 
-
-.alinharMencao{
+.alinharMencao {
   margin-bottom: 15px;
 }
 
-.alinharMencao .alinharMencaoContato{
+.alinharMencao .alinharMencaoContato {
   display: flex;
   gap: 5px;
 }
 
 .alinharMencao .alinharMencaoContato strong,
-.alinharMencao .alinharMencaoContato p{
+.alinharMencao .alinharMencaoContato p {
   font-size: 0.8rem;
 }
 
-
 @media (max-width: 768px) {
+  .tabPadrao,
+  .tabAtivo {
+    width: 100% !important;
+    padding: 4px 10px !important;
+  }
+
+  .secaoFooter:first-child .Tab {
+    row-gap: 15px;
+  }
+
+  .secaoFooter:first-child .Tab .cardVoluntarios img,
+  .cardDiretoria img {
+    max-height: 130px;
+    border: 3px solid black;
+  }
+
+  .secaoFooter:first-child .Tab .cardVoluntarios h2,
+  .cardDiretoria h2 {
+    width: 100%;
+    font-size: 1.2rem;
+    margin-left: 5px;
+  }
+
   .tituloSeccao {
     font-size: 2rem;
   }
